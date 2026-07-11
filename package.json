@@ -1,0 +1,27 @@
+{
+  "name": "professional-portfolio",
+  "version": "1.0.0",
+  "description": "Professional portfolio website showcasing BI experience, projects, and contact information",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install && cd client && npm install && cd ../server && npm install",
+    "dev": "concurrently \"cd client && npm start\" \"cd server && npm run dev\"",
+    "build": "cd client && npm run build && cd ../server && npm run build",
+    "start": "cd server && npm start",
+    "client": "cd client && npm start",
+    "server": "cd server && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "keywords": [
+    "portfolio",
+    "business-intelligence",
+    "react",
+    "node",
+    "express",
+    "mongodb"
+  ],
+  "author": "Bejaoui Roua",
+  "license": "MIT"
+}
