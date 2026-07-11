@@ -12,14 +12,13 @@ function getShareUrl() {
 
 export default function Contact() {
   const shareUrl = getShareUrl();
-  const isLocalAddress = /localhost|127\.0\.0\.1/i.test(shareUrl);
 
   return (
     <div className="min-h-screen bg-gray-50 py-16">
       <div className="max-w-4xl mx-auto px-4">
         <h1 className="text-5xl font-bold text-center mb-4">Get In Touch</h1>
         <p className="text-center text-gray-600 mb-12">
-          I’m open to BI, data analysis, dashboarding, and full-stack opportunities.
+          I'm open to BI, data analysis, dashboarding, and full-stack opportunities.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
@@ -58,27 +57,9 @@ export default function Contact() {
         </div>
 
         <div className="bg-white rounded-lg shadow-md p-8 mb-12">
-          <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-8 items-center">
-            <div className="flex justify-center">
-              <div className="rounded-2xl border border-gray-200 bg-white p-4">
-                <QRCodeSVG value={shareUrl} size={180} level="M" includeMargin />
-              </div>
-            </div>
-            <div>
-              <p className="text-sm uppercase tracking-[0.3em] text-blue-600 mb-3">Phone access</p>
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">Scan to open this portfolio on your phone</h2>
-              <p className="text-gray-600 mb-4">
-                This QR code opens the portfolio URL directly on any phone. If you are testing locally,
-                open the app with a network IP or set <span className="font-semibold">VITE_PUBLIC_SITE_URL</span> to a public link.
-              </p>
-              <a href={shareUrl} className="text-blue-600 hover:text-blue-800 break-all">
-                {shareUrl}
-              </a>
-              {isLocalAddress && (
-                <p className="mt-3 text-sm text-amber-700">
-                  Localhost URLs do not work on another phone. Use a LAN address or deploy the site first.
-                </p>
-              )}
+          <div className="flex justify-center">
+            <div className="rounded-2xl border border-gray-200 bg-white p-4">
+              <QRCodeSVG value={shareUrl} size={180} level="M" includeMargin />
             </div>
           </div>
         </div>
