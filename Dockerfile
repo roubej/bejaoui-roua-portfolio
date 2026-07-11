@@ -1,4 +1,4 @@
-FROM node:20-alpine AS build
+FROM node:20-alpine
 
 WORKDIR /app
 
@@ -12,14 +12,7 @@ COPY . .
 
 RUN npm run build
 
-FROM node:20-alpine AS runtime
-
-WORKDIR /app
 ENV NODE_ENV=production
-
-COPY --from=build /app/server ./server
-COPY --from=build /app/client/dist ./client/dist
-
 EXPOSE 10000
 
 CMD ["node", "server/src/server.js"]
